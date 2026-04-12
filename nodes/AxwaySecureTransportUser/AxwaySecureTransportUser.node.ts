@@ -152,27 +152,9 @@ export class AxwaySecureTransportUser implements INodeType {
 
 						} else if (operation === 'createFolder') {
 							const folderPath = this.getNodeParameter('folderPath', i) as string;
-							const host = credentials.host as string;
-							const port = credentials.port as number;
-							const baseUrl = `https://${host}:${port}/api/v2.0`;
-							const mkdirResp = await this.helpers.httpRequest({
-								method: 'POST',
-								url: `${baseUrl}/files${folderPath}`,
-								headers: {
-									'Content-Type': 'application/octet-stream',
-									'Content-Length': '0',
-									Referer: `https://${host}:${port}`,
-									Cookie: cookies,
-									csrfToken,
-								},
-								skipSslCertificateValidation: credentials.ignoreSslIssues as boolean,
-								returnFullResponse: true,
-								ignoreHttpStatusErrors: true,
-							});
-							const mkdirStatus = (mkdirResp as IDataObject).statusCode as number;
-							if (mkdirStatus >= 400) {
-								throw new NodeOperationError(this.getNode(), `Create folder failed: HTTP ${mkdirStatus}`, { itemIndex: i });
-							}
+							responseData = await stApiRequest.call(
+								this, 'POST', `/files${folderPath}`, cookies, csrfToken, credentials,
+							);
 							responseData = { success: true, created: folderPath };
 
 						} else if (operation === 'getInfo') {
