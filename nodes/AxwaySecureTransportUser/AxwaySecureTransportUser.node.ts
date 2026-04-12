@@ -23,7 +23,7 @@ export class AxwaySecureTransportUser implements INodeType {
 	description: INodeTypeDescription = {
 		displayName: 'Axway SecureTransport User',
 		name: 'axwaySecureTransportUser',
-		icon: { light: 'file:../../icons/axway.svg', dark: 'file:../../icons/axway.dark.svg' },
+		icon: { light: 'file:../../icons/edilabs.svg', dark: 'file:../../icons/edilabs.svg' },
 		group: ['input'],
 		version: 1,
 		subtitle: '={{$parameter["resource"] + ": " + $parameter["operation"]}}',

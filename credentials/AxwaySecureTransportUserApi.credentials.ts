@@ -9,7 +9,7 @@ export class AxwaySecureTransportUserApi implements ICredentialType {
 	name = 'axwaySecureTransportUserApi';
 	displayName = 'Axway SecureTransport User API';
 	documentationUrl = 'https://docs.axway.com/bundle/securetransport-57-on-prem-admin-guide/page/end-user-api.html';
-	icon: Icon = { light: 'file:../icons/axway.svg', dark: 'file:../icons/axway.dark.svg' };
+	icon: Icon = { light: 'file:../icons/edilabs.svg', dark: 'file:../icons/edilabs.svg' };
 
 	properties: INodeProperties[] = [
 		{

@@ -1,8 +1,12 @@
 # n8n-nodes-axway-securetransport-user
 
-![n8n.io - Workflow Automation](https://raw.githubusercontent.com/n8n-io/n8n/master/assets/n8n-logo.png)
+<p align="center">
+  <img src="icons/edilabs_horiz.png" alt="EDI Labs" width="320"/>
+</p>
 
 An **n8n community node** that integrates workflows with the **Axway SecureTransport End-User API v2.0**, enabling automated file operations, ad-hoc transfers, and user account management.
+
+> **Unofficial community node** — not affiliated with, endorsed by, or sponsored by Axway Software. "Axway" and "SecureTransport" are trademarks of Axway Software, used here descriptively to identify the product this node integrates with.
 
 This node is designed for MFT (Managed File Transfer) automation, B2B file exchange, and secure file operations inside n8n workflows.
 
