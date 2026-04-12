@@ -29,7 +29,5 @@ jobs:
       - name: Build
         run: npx n8n-node build
 
-      - name: Publish to npm with provenance
+      - name: Publish to npm with provenance (via OIDC Trusted Publisher)
         run: npm publish --access public --provenance
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
