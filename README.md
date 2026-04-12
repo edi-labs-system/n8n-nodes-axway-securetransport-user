@@ -1,7 +1,7 @@
 # n8n-nodes-axway-securetransport-user
 
 <p align="center">
-  <img src="icons/edilabs_horiz.png" alt="EDI Labs" width="320"/>
+  <img src="icons/edilabs_horiz.png" alt="edi-labs" width="320"/>
 </p>
 
 An **n8n community node** that integrates workflows with the **Axway SecureTransport End-User API v2.0**, enabling automated file operations, ad-hoc transfers, and user account management.
@@ -205,16 +205,16 @@ npm link n8n-nodes-axway-securetransport-user
 ## Support & Contributing
 
 - **Issues:** https://github.com/edi-labs-system/n8n-nodes-axway-securetransport-user/issues
-- **EDI Labs:** https://edi-labs.com
+- **edi-labs:** https://edi-labs.com
 - **Email:** contato@edi-labs.com
 
 Contributions welcome! Please open an issue before submitting a PR.
 
 ---
 
-## About EDI Labs
+## About edi-labs
 
-**EDI Labs** is a consultancy specialized in **Axway SecureTransport**, MFT, EDI, and B2B integration. This community node is maintained by the EDI Labs team and validated against production SecureTransport environments.
+**edi-labs** is a consultancy specialized in **Axway SecureTransport**, MFT, EDI, and B2B integration. This community node is maintained by the edi-labs team and validated against production SecureTransport environments.
 
 This node was developed with AI assistance (Claude) based on the official Axway End-User API v2.0 OpenAPI specification and validated against live SecureTransport servers. It follows the official [n8n-nodes-starter](https://github.com/n8n-io/n8n-nodes-starter) template and community node guidelines.
 
@@ -222,4 +222,4 @@ This node was developed with AI assistance (Claude) based on the official Axway 
 
 ## License
 
-[MIT](LICENSE) © 2026 EDI Labs
+[MIT](LICENSE) © 2026 edi-labs
