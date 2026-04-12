@@ -99,6 +99,8 @@ export async function stLogout(
 
 /**
  * Makes an authenticated API request to SecureTransport.
+ * Returns the parsed body on success, or throws NodeApiError with the
+ * API response body on 4xx/5xx.
  */
 export async function stApiRequest(
 	this: IExecuteFunctions,
@@ -127,6 +129,8 @@ export async function stApiRequest(
 		url: `${baseUrl}${path}`,
 		headers,
 		skipSslCertificateValidation: ignoreSsl,
+		returnFullResponse: true,
+		ignoreHttpStatusErrors: true,
 	};
 
 	if (body && Object.keys(body).length > 0) {
@@ -137,7 +141,24 @@ export async function stApiRequest(
 	}
 
 	const response = await this.helpers.httpRequest(options);
-	return (response as IDataObject) || {};
+	const resp = response as IDataObject;
+	const status = resp.statusCode as number;
+
+	if (status >= 400) {
+		// Extract API error message from response body
+		const respBody = resp.body as IDataObject | string | undefined;
+		let apiMessage = '';
+		if (typeof respBody === 'string') {
+			apiMessage = respBody;
+		} else if (respBody && typeof respBody === 'object') {
+			apiMessage = (respBody.message as string) || JSON.stringify(respBody);
+		}
+		throw new NodeApiError(this.getNode(), {
+			message: `${method} ${path} failed: HTTP ${status} — ${apiMessage || 'no body'}`,
+		});
+	}
+
+	return (resp.body as IDataObject) || {};
 }
 
 /**

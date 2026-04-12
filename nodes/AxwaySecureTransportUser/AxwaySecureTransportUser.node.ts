@@ -94,13 +94,16 @@ export class AxwaySecureTransportUser implements INodeType {
 						if (operation === 'list') {
 							const dirPath = this.getNodeParameter('directoryPath', i) as string;
 							const opts = this.getNodeParameter('listOptions', i, {}) as IDataObject;
-							const qs: IDataObject = { metadata: 'true' };
+							const qs: IDataObject = {};
 							if (opts.limit) qs.limit = opts.limit;
 							if (opts.offset) qs.offset = opts.offset;
 							if (opts.sortBy) qs.sortBy = opts.sortBy;
 							if (opts.order) qs.order = opts.order;
 							if (opts.showdots) qs.showdots = 'true';
-							const path = dirPath === '/' ? '/files' : `/files${dirPath}`;
+							// When listing home dir use /files (no path param).
+							// When listing a subfolder, URL-encode the path but keep slashes.
+							const normalized = dirPath === '' || dirPath === '/' ? '' : dirPath.startsWith('/') ? dirPath : '/' + dirPath;
+							const path = normalized === '' ? '/files' : `/files${normalized.split('/').map(encodeURIComponent).join('/')}`;
 							responseData = await stApiRequest.call(this, 'GET', path, cookies, csrfToken, credentials, undefined, qs);
 
 						} else if (operation === 'download') {
@@ -157,7 +160,8 @@ export class AxwaySecureTransportUser implements INodeType {
 
 						} else if (operation === 'getInfo') {
 							const filePath = this.getNodeParameter('filePath', i) as string;
-							responseData = await stApiRequest.call(this, 'GET', `/files${filePath}`, cookies, csrfToken, credentials, undefined, { metadata: 'true' });
+							const encodedPath = filePath.split('/').map(encodeURIComponent).join('/');
+							responseData = await stApiRequest.call(this, 'GET', `/files${encodedPath}`, cookies, csrfToken, credentials, undefined, { metadata: 'true' });
 
 						} else if (operation === 'share') {
 							const filePath = this.getNodeParameter('filePath', i) as string;
