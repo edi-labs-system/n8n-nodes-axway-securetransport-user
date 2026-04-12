@@ -1,6 +1,6 @@
 {
   "name": "@edilabs/n8n-nodes-axway-securetransport-user",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "n8n community node for Axway SecureTransport End-User API v2.0 — file operations, transfers, and user management.",
   "keywords": [
     "n8n-community-node-package"
@@ -9,7 +9,7 @@
   "homepage": "https://github.com/edi-labs-system/n8n-nodes-axway-securetransport-user#readme",
   "author": {
     "name": "edi-labs",
-    "email": "contato@edi-labs.com"
+    "email": "leandro@edi-labs.com"
   },
   "repository": {
     "type": "git",

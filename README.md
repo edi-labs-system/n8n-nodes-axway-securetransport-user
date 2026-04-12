@@ -206,7 +206,7 @@ npm link @edilabs/n8n-nodes-axway-securetransport-user
 
 - **Issues:** https://github.com/edi-labs-system/n8n-nodes-axway-securetransport-user/issues
 - **edi-labs:** https://edi-labs.com
-- **Email:** contato@edi-labs.com
+- **Email:** leandro@edi-labs.com
 
 Contributions welcome! Please open an issue before submitting a PR.
 
