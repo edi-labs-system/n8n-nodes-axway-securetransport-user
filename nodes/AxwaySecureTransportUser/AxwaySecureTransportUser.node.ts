@@ -172,17 +172,26 @@ export class AxwaySecureTransportUser implements INodeType {
 							const collaborators = (this.getNodeParameter('collaborators', i) as string).split(',').map(c => c.trim()).filter(c => c);
 							const shareRights = this.getNodeParameter('shareRights', i) as string;
 							const enableNotifications = this.getNodeParameter('enableNotifications', i) as boolean;
-							// ST does not support PATCH. Use PUT with sharedFolder metadata.
-							await stApiRequest.call(this, 'PUT', `/files${filePath}`, cookies, csrfToken, credentials,
-								{ sharedFolder: { collaborators, shareRights, enableNotifications } } as IDataObject,
+							// PATCH /files/{path} with Content-Type: application/json (NOT json-patch+json)
+							// path is /sharedDirectoryProperties, shareRights is numeric (1=READONLY)
+							const shareValue: IDataObject = {
+								isOwner: true,
+								collaborators,
+								shareRights: shareRights === 'READWRITE' ? 2 : 1,
+								enableNotifications,
+								enableOwnerNotifications: false,
+								showCollaboratorsToAll: false,
+							};
+							await stApiRequest.call(this, 'PATCH', `/files${filePath}`, cookies, csrfToken, credentials,
+								[{ op: 'add', path: '/sharedDirectoryProperties', value: shareValue }] as unknown as IDataObject,
 							);
 							responseData = { success: true, shared: filePath, collaborators };
 
 						} else if (operation === 'unshare') {
 							const filePath = this.getNodeParameter('filePath', i) as string;
-							// Remove sharing by sending empty sharedFolder
-							await stApiRequest.call(this, 'PUT', `/files${filePath}`, cookies, csrfToken, credentials,
-								{ sharedFolder: null } as unknown as IDataObject,
+							// PATCH with remove /sharedDirectoryProperties
+							await stApiRequest.call(this, 'PATCH', `/files${filePath}`, cookies, csrfToken, credentials,
+								[{ op: 'remove', path: '/sharedDirectoryProperties' }] as unknown as IDataObject,
 							);
 							responseData = { success: true, unshared: filePath };
 						}
