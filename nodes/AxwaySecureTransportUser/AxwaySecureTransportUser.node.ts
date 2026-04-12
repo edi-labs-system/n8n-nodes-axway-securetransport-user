@@ -152,8 +152,10 @@ export class AxwaySecureTransportUser implements INodeType {
 
 						} else if (operation === 'createFolder') {
 							const folderPath = this.getNodeParameter('folderPath', i) as string;
+							const folderName = folderPath.split('/').pop() || folderPath;
 							responseData = await stApiRequest.call(
 								this, 'POST', `/files${folderPath}`, cookies, csrfToken, credentials,
+								{ fileName: folderName } as IDataObject,
 							);
 							responseData = { success: true, created: folderPath };
 
