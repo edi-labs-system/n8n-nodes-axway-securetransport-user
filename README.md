@@ -137,7 +137,7 @@ Configure with:
 ## API Reference
 
 This node wraps the official **Axway SecureTransport End-User API v2.0**.  
-Documentation: [Axway Docs](https://docs.axway.com/bundle/securetransport-57-on-prem-admin-guide/page/end-user-api.html)
+Documentation: [Axway Docs](https://apidocs.axway.com/swagger-ui-st/enduser-20/)
 
 **Base URL pattern:** `https://{host}:{port}/api/v2.0`
 
