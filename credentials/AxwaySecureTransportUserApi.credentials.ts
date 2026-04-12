@@ -18,7 +18,7 @@ export class AxwaySecureTransportUserApi implements ICredentialType {
 			name: 'host',
 			type: 'string',
 			default: '',
-			placeholder: 'easytest.edi-labs.com',
+			placeholder: 'mft.example.com',
 			description: 'Hostname or IP of the SecureTransport server',
 			required: true,
 		},
