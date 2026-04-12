@@ -88,11 +88,14 @@ export async function stLogout(
 	const baseUrl = getBaseUrl(credentials);
 	const ignoreSsl = credentials.ignoreSslIssues as boolean;
 
+	const host = credentials.host as string;
+	const port = credentials.port as number;
+
 	try {
 		await this.helpers.httpRequest({
 			method: 'DELETE' as IHttpRequestMethods,
 			url: `${baseUrl}/myself`,
-			headers: { Cookie: cookies, csrfToken },
+			headers: { Cookie: cookies, csrfToken, Referer: `https://${host}:${port}` },
 			skipSslCertificateValidation: ignoreSsl,
 			ignoreHttpStatusErrors: true,
 		});
@@ -182,11 +185,13 @@ export async function stApiRequestBinary(
 ): Promise<Buffer> {
 	const baseUrl = getBaseUrl(credentials);
 	const ignoreSsl = credentials.ignoreSslIssues as boolean;
+	const host = credentials.host as string;
+	const port = credentials.port as number;
 
 	const options: IHttpRequestOptions = {
 		method: 'GET' as IHttpRequestMethods,
 		url: `${baseUrl}${path}`,
-		headers: { Cookie: cookies, csrfToken },
+		headers: { Cookie: cookies, csrfToken, Referer: `https://${host}:${port}` },
 		skipSslCertificateValidation: ignoreSsl,
 		encoding: 'arraybuffer',
 		returnFullResponse: true,
@@ -223,12 +228,15 @@ export async function stApiRequestUpload(
 ): Promise<IDataObject> {
 	const baseUrl = getBaseUrl(credentials);
 	const ignoreSsl = credentials.ignoreSslIssues as boolean;
+	const host = credentials.host as string;
+	const port = credentials.port as number;
 
 	const options: IHttpRequestOptions = {
 		method: 'PUT' as IHttpRequestMethods,
 		url: `${baseUrl}${path}`,
 		headers: {
 			'Content-Type': contentType,
+			Referer: `https://${host}:${port}`,
 			Cookie: cookies,
 			csrfToken,
 		},
