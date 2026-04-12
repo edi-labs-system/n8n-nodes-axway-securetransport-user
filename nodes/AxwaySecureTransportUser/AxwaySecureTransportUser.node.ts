@@ -233,7 +233,7 @@ export class AxwaySecureTransportUser implements INodeType {
 						} else if (operation === 'changePassword') {
 							const oldPassword = this.getNodeParameter('oldPassword', i) as string;
 							const newPassword = this.getNodeParameter('newPassword', i) as string;
-							responseData = await stApiRequest.call(this, 'POST', '/myself/password', cookies, csrfToken, credentials, { oldPassword, newPassword });
+							responseData = await stApiRequest.call(this, 'POST', '/myself/password', cookies, csrfToken, credentials, { operation: 'change', oldPassword, newPassword });
 
 						} else if (operation === 'getAddressBook') {
 							responseData = await stApiRequest.call(this, 'GET', '/myself/addressBook', cookies, csrfToken, credentials);
