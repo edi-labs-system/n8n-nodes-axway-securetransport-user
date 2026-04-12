@@ -26,12 +26,16 @@ export async function stLogin(
 	const baseUrl = getBaseUrl(credentials);
 	const ignoreSsl = credentials.ignoreSslIssues as boolean;
 
+	const host = credentials.host as string;
+	const port = credentials.port as number;
+
 	const options: IHttpRequestOptions = {
 		method: 'POST' as IHttpRequestMethods,
 		url: `${baseUrl}/myself`,
 		headers: {
 			Accept: 'application/json',
 			'Content-Type': 'application/json',
+			Referer: `https://${host}:${port}`,
 		},
 		auth: {
 			username: credentials.username as string,
@@ -116,9 +120,13 @@ export async function stApiRequest(
 	const baseUrl = getBaseUrl(credentials);
 	const ignoreSsl = credentials.ignoreSslIssues as boolean;
 
+	const host = credentials.host as string;
+	const port = credentials.port as number;
+
 	const headers: IDataObject = {
 		Accept: 'application/json',
 		'Content-Type': 'application/json',
+		Referer: `https://${host}:${port}`,
 		Cookie: cookies,
 		csrfToken,
 		...(extraHeaders || {}),
