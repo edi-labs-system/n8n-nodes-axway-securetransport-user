@@ -1,0 +1,50 @@
+{
+  "name": "n8n-nodes-axway-securetransport-user",
+  "version": "0.1.0",
+  "description": "n8n community node for Axway SecureTransport End-User API v2.0 — file operations, transfers, and user management.",
+  "keywords": [
+    "n8n-community-node-package"
+  ],
+  "license": "MIT",
+  "homepage": "https://github.com/edi-labs-system/n8n-nodes-axway-securetransport-user#readme",
+  "author": {
+    "name": "EDI Labs",
+    "email": "contato@edi-labs.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/edi-labs-system/n8n-nodes-axway-securetransport-user.git"
+  },
+  "bugs": {
+    "url": "https://github.com/edi-labs-system/n8n-nodes-axway-securetransport-user/issues"
+  },
+  "scripts": {
+    "build": "n8n-node build",
+    "build:watch": "tsc --watch",
+    "dev": "n8n-node dev",
+    "lint": "n8n-node lint",
+    "lint:fix": "n8n-node lint --fix",
+    "prepublishOnly": "n8n-node prerelease"
+  },
+  "files": [
+    "dist"
+  ],
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "strict": true,
+    "credentials": [
+      "dist/credentials/AxwaySecureTransportUserApi.credentials.js"
+    ],
+    "nodes": [
+      "dist/nodes/AxwaySecureTransportUser/AxwaySecureTransportUser.node.js"
+    ]
+  },
+  "devDependencies": {
+    "@n8n/node-cli": "*",
+    "prettier": "^3.0.0",
+    "typescript": "^5.3.0"
+  },
+  "peerDependencies": {
+    "n8n-workflow": "*"
+  }
+}

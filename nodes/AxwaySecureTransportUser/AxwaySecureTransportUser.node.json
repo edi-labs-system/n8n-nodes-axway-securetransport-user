@@ -1,0 +1,19 @@
+{
+  "node": "n8n-nodes-axway-securetransport-user.axwaySecureTransportUser",
+  "nodeVersion": "1.0",
+  "codexVersion": "1.0",
+  "categories": ["Development", "Data & Storage"],
+  "resources": {
+    "credentialDocumentation": [
+      {
+        "url": "https://docs.axway.com/bundle/securetransport-57-on-prem-admin-guide/page/end-user-api.html"
+      }
+    ],
+    "primaryDocumentation": [
+      {
+        "url": "https://github.com/edi-labs-system/aiaeasyboarding"
+      }
+    ]
+  },
+  "alias": ["axway", "securetransport", "mft", "file transfer", "sftp", "upload", "download"]
+}
