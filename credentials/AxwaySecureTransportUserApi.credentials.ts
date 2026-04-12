@@ -1,4 +1,5 @@
 import type {
+	IAuthenticateGeneric,
 	Icon,
 	ICredentialTestRequest,
 	ICredentialType,
@@ -53,10 +54,25 @@ export class AxwaySecureTransportUserApi implements ICredentialType {
 		},
 	];
 
+	authenticate: IAuthenticateGeneric = {
+		type: 'generic',
+		properties: {
+			auth: {
+				username: '={{$credentials.username}}',
+				password: '={{$credentials.password}}',
+			},
+			headers: {
+				Accept: 'application/json',
+				'Content-Type': 'application/json',
+			},
+		},
+	};
+
 	test: ICredentialTestRequest = {
 		request: {
+			baseURL: '={{`https://${$credentials.host}:${$credentials.port}/api/v2.0`}}',
 			method: 'POST',
-			url: '={{`https://${$credentials.host}:${$credentials.port}/api/v2.0/myself`}}',
+			url: '/myself',
 			skipSslCertificateValidation: '={{$credentials.ignoreSslIssues}}' as unknown as boolean,
 		},
 	};

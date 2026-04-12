@@ -46,8 +46,13 @@ export async function stLogin(
 	const resp = response as IDataObject;
 
 	if (resp.statusCode && (resp.statusCode as number) !== 200) {
+		const body = resp.body as IDataObject | undefined;
+		const apiMessage = body?.message || resp.body || '';
+		const hint = (resp.statusCode as number) === 401
+			? ' — Check username/password, or verify the End-User REST API is enabled on the SecureTransport server.'
+			: '';
 		throw new NodeApiError(this.getNode(), {
-			message: `Login failed: HTTP ${resp.statusCode}`,
+			message: `Login failed: HTTP ${resp.statusCode} — ${apiMessage}${hint}`,
 		});
 	}
 
