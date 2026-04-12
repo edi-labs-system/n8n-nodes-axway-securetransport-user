@@ -1,5 +1,5 @@
 {
-  "name": "n8n-nodes-axway-securetransport-user",
+  "name": "@edilabs/n8n-nodes-axway-securetransport-user",
   "version": "0.1.0",
   "description": "n8n community node for Axway SecureTransport End-User API v2.0 — file operations, transfers, and user management.",
   "keywords": [

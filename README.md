@@ -48,7 +48,7 @@ This node is designed for MFT (Managed File Transfer) automation, B2B file excha
 2. Click **Install**
 3. Enter the package name:
    ```
-   n8n-nodes-axway-securetransport-user
+   @edilabs/n8n-nodes-axway-securetransport-user
    ```
 4. Agree to the risks and click **Install**
 
@@ -56,7 +56,7 @@ This node is designed for MFT (Managed File Transfer) automation, B2B file excha
 
 ```bash
 cd ~/.n8n/nodes
-npm install n8n-nodes-axway-securetransport-user
+npm install @edilabs/n8n-nodes-axway-securetransport-user
 ```
 
 Restart n8n after installation.
@@ -80,7 +80,7 @@ Then install inside the container:
 ```bash
 docker exec -it <n8n-container> sh
 cd /home/node/.n8n/nodes
-npm install n8n-nodes-axway-securetransport-user
+npm install @edilabs/n8n-nodes-axway-securetransport-user
 ```
 
 ---
@@ -177,7 +177,7 @@ npm link
 
 # In your n8n custom nodes directory
 cd ~/.n8n/nodes
-npm link n8n-nodes-axway-securetransport-user
+npm link @edilabs/n8n-nodes-axway-securetransport-user
 
 # Restart n8n
 ```
